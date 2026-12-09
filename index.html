@@ -1,0 +1,866 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>在无限游戏里挨c通关 | 都市无限流生存叙事解析</title>
+<meta name="description" content="「在无限游戏里挨c通关」是围绕都市无限流生存叙事展开的主题站，由夜航灯塔品牌出品，解析副本规则、角色弧光与通关叙事结构。">
+<meta name="keywords" content="在无限游戏里挨c通关,无限游戏,副本规则,无限流,生存叙事,夜航灯塔">
+<link rel="preconnect" href="https://images.unsplash.com">
+<style>
+:root{
+  --ink:#141a2e;
+  --ink-soft:#2c3654;
+  --primary:#2f4bff;
+  --primary-deep:#1e30b8;
+  --accent:#ff5c7a;
+  --accent-soft:#ffe3e9;
+  --amber:#f5a623;
+  --bg:#f5f7fc;
+  --bg-alt:#ffffff;
+  --line:#dde3f0;
+  --muted:#5b6480;
+  --radius:16px;
+  --shadow:0 10px 30px rgba(20,26,46,.08);
+  --shadow-hover:0 18px 44px rgba(47,75,255,.18);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+  background:var(--bg);
+  color:var(--ink);
+  line-height:1.75;
+  font-size:clamp(15px,1.6vw,17px);
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--primary-deep);text-decoration:none}
+a:hover,a:focus-visible{color:var(--accent);text-decoration:underline}
+:focus-visible{outline:3px solid var(--primary);outline-offset:3px;border-radius:6px}
+.container{width:min(1160px,92vw);margin-inline:auto}
+.skip{position:absolute;left:-9999px;top:0;background:var(--primary);color:#fff;padding:.6rem 1rem;z-index:200}
+.skip:focus{left:1rem;top:1rem}
+
+/* ---------- header ---------- */
+.site-header{
+  position:sticky;top:0;z-index:100;
+  background:rgba(245,247,252,.92);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line);
+}
+.header-inner{display:flex;align-items:center;gap:1.2rem;padding:.75rem 0;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:.6rem;font-weight:800;font-size:1.1rem;color:var(--ink);letter-spacing:.5px}
+.brand:hover{text-decoration:none;color:var(--primary-deep)}
+.brand-mark{
+  width:38px;height:38px;flex:0 0 38px;border-radius:12px;
+  background:linear-gradient(135deg,var(--primary),var(--accent));
+  display:grid;place-items:center;color:#fff;font-size:.85rem;font-weight:800;
+  box-shadow:0 6px 16px rgba(47,75,255,.3);
+}
+.brand small{display:block;font-size:.7rem;font-weight:500;color:var(--muted);letter-spacing:1.5px}
+.main-nav{margin-left:auto}
+.nav-toggle{
+  display:none;background:var(--bg-alt);border:1px solid var(--line);
+  border-radius:10px;padding:.45rem .8rem;font-size:.95rem;cursor:pointer;color:var(--ink)
+}
+.nav-list{display:flex;gap:.35rem;list-style:none;flex-wrap:wrap}
+.nav-list a{
+  display:block;padding:.45rem .85rem;border-radius:999px;font-size:.92rem;color:var(--ink-soft);font-weight:500;
+  transition:background .25s,color .25s;
+}
+.nav-list a:hover,.nav-list a:focus-visible{background:#e6eaff;color:var(--primary-deep);text-decoration:none}
+.search-wrap{display:flex;align-items:center;gap:.4rem;position:relative}
+.search-wrap input{
+  width:clamp(140px,20vw,220px);
+  padding:.5rem .9rem;border-radius:999px;border:1px solid var(--line);
+  background:var(--bg-alt);font-size:.9rem;color:var(--ink);
+  transition:border-color .25s,box-shadow .25s;
+}
+.search-wrap input:focus{border-color:var(--primary);box-shadow:0 0 0 3px rgba(47,75,255,.15);outline:none}
+.search-hint{
+  position:absolute;top:calc(100% + .5rem);left:0;right:0;
+  background:var(--bg-alt);border:1px solid var(--line);border-radius:12px;
+  box-shadow:var(--shadow);padding:.5rem;font-size:.85rem;color:var(--muted);
+  display:none;z-index:120;
+}
+.search-hint.show{display:block}
+.search-hint b{color:var(--accent)}
+
+/* ---------- hero ---------- */
+.hero{
+  position:relative;overflow:hidden;
+  background:
+    radial-gradient(900px 420px at 82% -10%,rgba(47,75,255,.22),transparent 60%),
+    radial-gradient(700px 380px at 5% 110%,rgba(255,92,122,.16),transparent 62%),
+    linear-gradient(160deg,#101733 0%,#1b2450 45%,#212b5e 100%);
+  color:#f2f5ff;
+  padding:clamp(3rem,7vw,6rem) 0 clamp(3.5rem,8vw,6.5rem);
+}
+.hero::after{
+  content:"";position:absolute;inset:auto -10% -60% -10%;height:320px;
+  background:radial-gradient(closest-side,rgba(47,75,255,.35),transparent);
+  pointer-events:none;
+}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(1.5rem,4vw,3.5rem);align-items:center}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:.5rem;
+  font-size:.78rem;letter-spacing:2px;text-transform:uppercase;
+  color:#b9c5ff;border:1px solid rgba(185,197,255,.35);
+  padding:.3rem .85rem;border-radius:999px;margin-bottom:1.1rem;
+}
+.hero h1{
+  font-size:clamp(1.9rem,4.6vw,3.3rem);line-height:1.22;letter-spacing:.5px;
+  font-weight:800;
+}
+.hero h1 span{color:#ffb3c2}
+.hero-lead{margin-top:1.1rem;color:#c7d0f5;font-size:clamp(.98rem,1.8vw,1.08rem);max-width:38em}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.8rem}
+.btn{
+  display:inline-flex;align-items:center;gap:.5rem;
+  padding:.7rem 1.35rem;border-radius:999px;font-weight:600;font-size:.95rem;
+  border:1px solid transparent;cursor:pointer;transition:transform .25s,box-shadow .25s,background .25s;
+}
+.btn:hover{text-decoration:none;transform:translateY(-2px)}
+.btn-primary{background:linear-gradient(135deg,var(--primary),#5a74ff);color:#fff;box-shadow:0 10px 26px rgba(47,75,255,.4)}
+.btn-primary:hover{box-shadow:0 16px 34px rgba(47,75,255,.5);color:#fff}
+.btn-ghost{background:rgba(255,255,255,.07);color:#e6ebff;border-color:rgba(255,255,255,.28)}
+.btn-ghost:hover{background:rgba(255,255,255,.14);color:#fff}
+.hero-figure{position:relative}
+.hero-figure img{
+  border-radius:22px;box-shadow:0 26px 60px rgba(0,0,0,.45);
+  aspect-ratio:4/3;object-fit:cover;width:100%;
+  border:1px solid rgba(255,255,255,.14);
+}
+.hero-badge{
+  position:absolute;left:-.8rem;bottom:-1.2rem;
+  background:var(--bg-alt);color:var(--ink);border-radius:14px;
+  padding:.7rem 1rem;box-shadow:var(--shadow);font-size:.82rem;line-height:1.4;
+  border-left:4px solid var(--accent);
+}
+.hero-badge strong{display:block;font-size:1.05rem;color:var(--primary-deep)}
+.hero-stats{display:flex;flex-wrap:wrap;gap:2rem;margin-top:2.4rem;border-top:1px solid rgba(255,255,255,.16);padding-top:1.4rem}
+.hero-stats div{min-width:96px}
+.hero-stats b{display:block;font-size:1.5rem;color:#fff;letter-spacing:.5px}
+.hero-stats span{font-size:.8rem;color:#a9b5e0;letter-spacing:1px}
+
+/* ---------- sections ---------- */
+section{padding:clamp(3rem,6.5vw,5.2rem) 0}
+.section-head{max-width:46rem;margin-bottom:2.2rem}
+.section-head .kicker{
+  font-size:.76rem;letter-spacing:3px;color:var(--primary);font-weight:700;
+  text-transform:uppercase;display:block;margin-bottom:.6rem;
+}
+h2{font-size:clamp(1.45rem,3.2vw,2.1rem);line-height:1.3;letter-spacing:.5px}
+h3{font-size:clamp(1.05rem,2.2vw,1.25rem);line-height:1.45}
+.section-head p{margin-top:.9rem;color:var(--muted)}
+.bg-alt{background:var(--bg-alt)}
+
+/* about / cards */
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem}
+.card{
+  background:var(--bg-alt);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.5rem;box-shadow:var(--shadow);
+  transition:transform .3s,box-shadow .3s,border-color .3s;
+}
+.card:hover,.card:focus-within{transform:translateY(-5px);box-shadow:var(--shadow-hover);border-color:#c3ccf5}
+.card-icon{
+  width:44px;height:44px;border-radius:12px;display:grid;place-items:center;
+  background:#e8ecff;color:var(--primary-deep);font-weight:800;margin-bottom:.9rem;font-size:.95rem;
+}
+.card h3{margin-bottom:.5rem}
+.card p{color:var(--muted);font-size:.94rem}
+.card .tag{
+  display:inline-block;margin-top:1rem;font-size:.75rem;letter-spacing:1px;
+  color:var(--primary-deep);background:#eef1ff;border-radius:999px;padding:.2rem .7rem;
+}
+
+/* mechanic list */
+.mech-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.4rem}
+.mech{
+  display:flex;gap:1rem;background:var(--bg-alt);border:1px solid var(--line);
+  border-radius:var(--radius);padding:1.4rem;transition:border-color .25s,box-shadow .25s;
+}
+.mech:hover{border-color:#b9c4f0;box-shadow:var(--shadow)}
+.mech-num{
+  flex:0 0 42px;height:42px;border-radius:50%;display:grid;place-items:center;
+  background:linear-gradient(135deg,var(--primary),#6c85ff);color:#fff;font-weight:800;font-size:.9rem;
+}
+.mech h3{font-size:1.02rem;margin-bottom:.3rem}
+.mech p{font-size:.9rem;color:var(--muted)}
+
+/* timeline */
+.timeline{position:relative;padding-left:1.6rem;border-left:2px dashed #c9d2f0}
+.timeline-item{position:relative;padding:0 0 1.8rem 1.2rem}
+.timeline-item::before{
+  content:"";position:absolute;left:-1.98rem;top:.5rem;width:14px;height:14px;border-radius:50%;
+  background:var(--bg-alt);border:3px solid var(--primary);box-shadow:0 0 0 4px #e8ecff;
+}
+.timeline-item:last-child{padding-bottom:0}
+.timeline-item time{
+  font-size:.76rem;letter-spacing:2px;color:var(--accent);font-weight:700;
+}
+.timeline-item h3{margin:.15rem 0 .35rem}
+.timeline-item p{color:var(--muted);font-size:.93rem}
+
+/* gallery */
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
+.shot{
+  position:relative;border-radius:var(--radius);overflow:hidden;background:#0e1330;
+  box-shadow:var(--shadow);
+}
+.shot img{aspect-ratio:16/11;object-fit:cover;width:100%;transition:transform .6s ease}
+.shot:hover img{transform:scale(1.06)}
+.shot figcaption{
+  position:absolute;inset:auto 0 0 0;
+  background:linear-gradient(to top,rgba(9,13,32,.9),rgba(9,13,32,0));
+  color:#eef2ff;padding:2.4rem 1rem .9rem;font-size:.86rem;
+}
+.shot figcaption b{display:block;font-size:.98rem;margin-bottom:.15rem}
+
+/* filter chips */
+.chips{display:flex;flex-wrap:wrap;gap:.6rem;margin-bottom:1.8rem}
+.chip{
+  border:1px solid var(--line);background:var(--bg-alt);color:var(--ink-soft);
+  padding:.45rem 1.05rem;border-radius:999px;font-size:.88rem;cursor:pointer;
+  transition:background .2s,color .2s,border-color .2s,transform .2s;
+}
+.chip:hover{border-color:var(--primary);color:var(--primary-deep);transform:translateY(-1px)}
+.chip[aria-pressed="true"]{background:var(--primary);border-color:var(--primary);color:#fff;box-shadow:0 8px 20px rgba(47,75,255,.32)}
+.entry-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.3rem}
+.entry{
+  background:var(--bg-alt);border:1px solid var(--line);border-radius:var(--radius);
+  overflow:hidden;display:flex;flex-direction:column;
+  transition:transform .3s,box-shadow .3s;
+}
+.entry:hover{transform:translateY(-4px);box-shadow:var(--shadow-hover)}
+.entry img{aspect-ratio:16/10;object-fit:cover;width:100%}
+.entry-body{padding:1.15rem 1.2rem 1.3rem;display:flex;flex-direction:column;gap:.5rem;flex:1}
+.entry-body .meta{font-size:.75rem;letter-spacing:1.5px;color:var(--accent);font-weight:700}
+.entry-body h3{font-size:1.05rem}
+.entry-body p{font-size:.9rem;color:var(--muted);flex:1}
+.entry-actions{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;margin-top:.4rem}
+.act{
+  border:1px solid var(--line);background:#f7f9ff;color:var(--ink-soft);
+  border-radius:999px;padding:.3rem .8rem;font-size:.82rem;cursor:pointer;
+  transition:background .2s,color .2s,border-color .2s;
+  display:inline-flex;align-items:center;gap:.3rem;
+}
+.act:hover{border-color:var(--primary);color:var(--primary-deep)}
+.act.liked{background:#ffe3e9;border-color:var(--accent);color:#b61e3d}
+.act.saved{background:#e8ecff;border-color:var(--primary);color:var(--primary-deep)}
+
+/* faq */
+.faq{max-width:52rem;margin-inline:auto;display:flex;flex-direction:column;gap:.8rem}
+.faq-item{background:var(--bg-alt);border:1px solid var(--line);border-radius:14px;overflow:hidden;transition:box-shadow .25s,border-color .25s}
+.faq-item[open]{box-shadow:var(--shadow);border-color:#c3ccf5}
+.faq-item summary{
+  list-style:none;cursor:pointer;padding:1.05rem 1.3rem;font-weight:700;font-size:.98rem;
+  display:flex;justify-content:space-between;align-items:center;gap:1rem;
+}
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-item summary::after{
+  content:"+";font-size:1.35rem;color:var(--primary);font-weight:400;transition:transform .25s;flex:0 0 auto;
+}
+.faq-item[open] summary::after{content:"−";transform:rotate(180deg)}
+.faq-item .faq-body{padding:0 1.3rem 1.2rem;color:var(--muted);font-size:.93rem}
+
+/* cta */
+.cta{
+  background:linear-gradient(135deg,#1a2350,#2f4bff 130%);
+  border-radius:22px;padding:clamp(2rem,5vw,3.4rem);
+  color:#eef2ff;display:grid;grid-template-columns:1.4fr .6fr;gap:2rem;align-items:center;
+  box-shadow:0 26px 60px rgba(30,48,184,.35);
+}
+.cta h2{color:#fff}
+.cta p{color:#c3cdf7;margin-top:.8rem;max-width:38em}
+.cta-actions{display:flex;flex-direction:column;gap:.7rem}
+.cta small{color:#a9b5e0;font-size:.8rem}
+
+/* footer */
+.site-footer{background:#0f1530;color:#b7c0e3;padding:clamp(2.6rem,5vw,4rem) 0 1.6rem;margin-top:1rem}
+.footer-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1.2fr;gap:2rem}
+.site-footer h3{color:#fff;font-size:.95rem;letter-spacing:1px;margin-bottom:.9rem}
+.site-footer ul{list-style:none;display:flex;flex-direction:column;gap:.45rem;font-size:.88rem}
+.site-footer a{color:#b7c0e3}
+.site-footer a:hover{color:#ffb3c2}
+.footer-brand p{font-size:.88rem;max-width:30em}
+.footer-bottom{
+  border-top:1px solid rgba(255,255,255,.12);margin-top:2.2rem;padding-top:1.2rem;
+  display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-size:.8rem;color:#8f9ac6;
+}
+
+/* toast & modal */
+.toast{
+  position:fixed;left:50%;bottom:2rem;transform:translate(-50%,120%);
+  background:#141a2e;color:#fff;padding:.7rem 1.3rem;border-radius:999px;
+  font-size:.88rem;box-shadow:0 14px 34px rgba(0,0,0,.3);z-index:300;
+  transition:transform .35s ease;pointer-events:none;
+}
+.toast.show{transform:translate(-50%,0)}
+.modal{
+  position:fixed;inset:0;background:rgba(15,21,48,.6);backdrop-filter:blur(4px);
+  display:none;place-items:center;z-index:400;padding:1.2rem;
+}
+.modal.open{display:grid}
+.modal-box{
+  background:var(--bg-alt);border-radius:20px;padding:1.8rem;max-width:30rem;width:100%;
+  box-shadow:0 30px 70px rgba(0,0,0,.35);position:relative;
+}
+.modal-box h3{margin-bottom:.7rem}
+.modal-box p{color:var(--muted);font-size:.92rem}
+.modal-close{
+  position:absolute;top:.7rem;right:.9rem;border:none;background:#eef1ff;color:var(--primary-deep);
+  width:32px;height:32px;border-radius:50%;cursor:pointer;font-size:1rem;
+}
+.modal-box .btn{margin-top:1.2rem}
+.to-top{
+  position:fixed;right:1.2rem;bottom:1.4rem;width:46px;height:46px;border-radius:50%;
+  border:none;background:var(--primary);color:#fff;font-size:1.1rem;cursor:pointer;
+  box-shadow:0 12px 26px rgba(47,75,255,.4);opacity:0;pointer-events:none;
+  transition:opacity .3s,transform .3s;z-index:250;
+}
+.to-top.show{opacity:1;pointer-events:auto}
+.to-top:hover{transform:translateY(-3px)}
+
+/* responsive */
+@media (max-width:1024px){
+  .hero-grid{grid-template-columns:1fr}
+  .hero-badge{left:auto;right:1rem;bottom:-1rem}
+  .grid-3{grid-template-columns:repeat(2,1fr)}
+  .entry-grid{grid-template-columns:repeat(2,1fr)}
+  .gallery{grid-template-columns:repeat(2,1fr)}
+  .cta{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr 1fr}
+  .hero-stats{gap:1.4rem}
+}
+@media (max-width:768px){
+  .nav-toggle{display:inline-flex;margin-left:auto}
+  .main-nav{margin-left:0;width:100%;order:5}
+  .nav-list{display:none;flex-direction:column;gap:.15rem;padding:.7rem 0 .3rem;border-top:1px solid var(--line)}
+  .nav-list.open{display:flex}
+  .nav-list a{padding:.65rem .9rem;border-radius:10px}
+  .search-wrap{order:4;margin-left:auto}
+  .search-wrap input{width:44vw}
+  .grid-3,.mech-grid,.entry-grid,.gallery{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr}
+  .cta-actions{flex-direction:row;flex-wrap:wrap}
+  .hero-stats b{font-size:1.25rem}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important;animation:none!important;scroll-behavior:auto!important}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="#top" aria-label="夜航灯塔 无限游戏叙事站 首页">
+      <span class="brand-mark" aria-hidden="true">YL</span>
+      <span>夜航灯塔<small>INFINITE NARRATIVE LAB</small></span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navList">目录 ▾</button>
+    <nav class="main-nav" aria-label="主导航">
+      <ul class="nav-list" id="navList">
+        <li><a href="#intro">叙事定位</a></li>
+        <li><a href="#rules">副本规则</a></li>
+        <li><a href="#archive">通关档案</a></li>
+        <li><a href="#timeline">进度脉络</a></li>
+        <li><a href="#scenes">场景图鉴</a></li>
+        <li><a href="#faq">常见疑问</a></li>
+      </ul>
+    </nav>
+    <div class="search-wrap">
+      <input id="searchInput" type="search" placeholder="搜索档案关键词…" aria-label="搜索通关档案关键词" autocomplete="off">
+      <div class="search-hint" id="searchHint" role="status" aria-live="polite"></div>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <!-- HERO -->
+  <section class="hero" id="top" aria-labelledby="heroTitle">
+    <div class="container hero-grid">
+      <div>
+        <span class="eyebrow">都市无限流 · 生存叙事</span>
+        <h1 id="heroTitle">在无限游戏里挨c通关</h1>
+        <p class="hero-lead">当副本的门在凌晨三点开启，参与者必须在有限的时间窗里读懂规则、分配体力、交换情报。本站以「在无限游戏里挨c通关」为主题，拆解每一步险境中的判断逻辑与叙事张力，呈现一场关于秩序、协作与自我重构的长期推演。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#archive">查阅通关档案</a>
+          <a class="btn btn-ghost" href="#rules">了解副本规则</a>
+        </div>
+        <div class="hero-stats">
+          <div><b>12</b><span>档案章节</span></div>
+          <div><b>36</b><span>规则条目</span></div>
+          <div><b>4.8</b><span>综合评级</span></div>
+        </div>
+      </div>
+      <figure class="hero-figure">
+        <img src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=900&q=70" alt="夜色中亮着灯的长廊，象征无限游戏副本的入口通道" width="900" height="675" loading="eager">
+        <figcaption class="hero-badge"><strong>首轮夜航</strong>规则宣读 · 第 03 号副本</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- INTRO -->
+  <section id="intro" aria-labelledby="introTitle">
+    <div class="container">
+      <div class="section-head">
+        <span class="kicker">Narrative Positioning</span>
+        <h2 id="introTitle">一场不靠运气、只靠判断的生存叙事</h2>
+        <p>「在无限游戏里挨c通关」之所以吸引人，不在于场景有多惊险，而在于每一次选择都被规则精确计价。它把城市生活的细碎经验搬进副本，让读者在紧张节奏里看见熟悉的人性。</p>
+      </div>
+      <div class="grid-3">
+        <article class="card">
+          <div class="card-icon" aria-hidden="true">01</div>
+          <h3>规则先行</h3>
+          <p>每个副本开场必然宣读条款，字数不多，却句句卡在关键处。参与者要先理解规则，再决定是否行动，这份克制是无限游戏最迷人的地方。</p>
+          <span class="tag">规则解析</span>
+        </article>
+        <article class="card">
+          <div class="card-icon" aria-hidden="true">02</div>
+          <h3>角色弧光</h3>
+          <p>主角并非天生强者，而是在一次次被逼到墙角后学会取舍。通关不是奖励，而是一种代价清晰可见的成长。</p>
+          <span class="tag">人物叙事</span>
+        </article>
+        <article class="card">
+          <div class="card-icon" aria-hidden="true">03</div>
+          <h3>城市投影</h3>
+          <p>副本取景多来自地铁、旧商场、深夜便利店，这些城市褶皱被放大成叙事空间，让读者的代入感格外强烈。</p>
+          <span class="tag">场景观察</span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- RULES -->
+  <section id="rules" class="bg-alt" aria-labelledby="rulesTitle">
+    <div class="container">
+      <div class="section-head">
+        <span class="kicker">Copy Rules</span>
+        <h2 id="rulesTitle">副本规则的四个核心机制</h2>
+        <p>「在无限游戏里挨c通关」的叙事骨架由机制撑起：时间、信息、体力与联盟，四条线互相牵制，任何一条失衡都会改变结局走向。</p>
+      </div>
+      <div class="mech-grid">
+        <div class="mech">
+          <span class="mech-num" aria-hidden="true">Ⅰ</span>
+          <div><h3>限时窗口</h3><p>副本不会无限延长，倒计时一旦启动，所有犹豫都会折算为体力损耗。读懂时间比跑得更快更重要。</p></div>
+        </div>
+        <div class="mech">
+          <span class="mech-num" aria-hidden="true">Ⅱ</span>
+          <div><h3>信息差</h3><p>规则只公布一半，剩下的藏在场景细节里。谁先拼出完整规则，谁就掌握主动权，这也是玩家之间微妙博弈的起点。</p></div>
+        </div>
+        <div class="mech">
+          <span class="mech-num" aria-hidden="true">Ⅲ</span>
+          <div><h3>体力经济</h3><p>奔跑、开门、搬运都要消耗体力，副本里没有无限续杯。分配体力是真正的策略核心，而非单纯比拼意志。</p></div>
+        </div>
+        <div class="mech">
+          <span class="mech-num" aria-hidden="true">Ⅳ</span>
+          <div><h3>临时联盟</h3><p>陌生人被迫组队，信任按分钟计价。合作能降低风险，也意味着把后背交给一个还不了解的人。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ARCHIVE -->
+  <section id="archive" aria-labelledby="archiveTitle">
+    <div class="container">
+      <div class="section-head">
+        <span class="kicker">Clear Archive</span>
+        <h2 id="archiveTitle">通关档案 · 按类型查阅</h2>
+        <p>以下档案围绕「在无限游戏里挨c通关」整理，每一份都标注了核心机制与关键判断。你可以用标签快速筛选，也可以在顶部搜索框直接输入关键词。</p>
+      </div>
+      <div class="chips" id="chipGroup" role="group" aria-label="档案标签筛选">
+        <button class="chip" data-filter="all" aria-pressed="true">全部</button>
+        <button class="chip" data-filter="限时" aria-pressed="false">限时</button>
+        <button class="chip" data-filter="信息差" aria-pressed="false">信息差</button>
+        <button class="chip" data-filter="联盟" aria-pressed="false">联盟</button>
+        <button class="chip" data-filter="体力" aria-pressed="false">体力</button>
+      </div>
+      <div class="entry-grid" id="entryGrid">
+        <article class="entry" data-tags="限时 信息差">
+          <img src="https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=700&q=70" alt="深夜地铁站台灯光，对应无限游戏限时副本场景" width="700" height="438" loading="lazy">
+          <div class="entry-body">
+            <span class="meta">档案 03 · 限时</span>
+            <h3>末班车副本</h3>
+            <p>参与者必须在末班车开动前集齐四张有效票根。多数人败在只盯着钟表，忽略了广播里隐藏的站序提示。</p>
+            <div class="entry-actions">
+              <button class="act like" type="button" aria-pressed="false">♡ 喜欢 <span class="like-count">128</span></button>
+              <button class="act save" type="button" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+        <article class="entry" data-tags="信息差">
+          <img src="https://images.unsplash.com/photo-1481627834876-b7833e8f5570?auto=format&fit=crop&w=700&q=70" alt="书架与旧书资料，对应无限游戏中信息差副本线索" width="700" height="438" loading="lazy">
+          <div class="entry-body">
+            <span class="meta">档案 05 · 信息差</span>
+            <h3>旧图书馆副本</h3>
+            <p>规则藏在借阅卡背面的日期里。真正的难点不是找书，而是判断哪一本被刻意放在错误的架上。</p>
+            <div class="entry-actions">
+              <button class="act like" type="button" aria-pressed="false">♡ 喜欢 <span class="like-count">96</span></button>
+              <button class="act save" type="button" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+        <article class="entry" data-tags="联盟">
+          <img src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=700&q=70" alt="多人围桌讨论，对应无限游戏中的临时联盟副本" width="700" height="438" loading="lazy">
+          <div class="entry-body">
+            <span class="meta">档案 07 · 联盟</span>
+            <h3>回声会议室副本</h3>
+            <p>六人里有一人始终在复述别人的发言。识破模仿者是通关关键，但过早揭穿会让联盟瞬间崩解。</p>
+            <div class="entry-actions">
+              <button class="act like" type="button" aria-pressed="false">♡ 喜欢 <span class="like-count">211</span></button>
+              <button class="act save" type="button" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+        <article class="entry" data-tags="体力">
+          <img src="https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?auto=format&fit=crop&w=700&q=70" alt="山间长路与行者，对应无限游戏体力分配副本" width="700" height="438" loading="lazy">
+          <div class="entry-body">
+            <span class="meta">档案 09 · 体力</span>
+            <h3>无声长坡副本</h3>
+            <p>全程不能说话，只能靠手势沟通。体力条见底时，取舍比勇气更重要，这也是最考验人性的一段路。</p>
+            <div class="entry-actions">
+              <button class="act like" type="button" aria-pressed="false">♡ 喜欢 <span class="like-count">174</span></button>
+              <button class="act save" type="button" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+        <article class="entry" data-tags="限时 联盟">
+          <img src="https://images.unsplash.com/photo-1493246507139-91e8fad9978e?auto=format&fit=crop&w=700&q=70" alt="城市黄昏天际线，对应无限游戏限时联盟副本" width="700" height="438" loading="lazy">
+          <div class="entry-body">
+            <span class="meta">档案 11 · 限时</span>
+            <h3>天台倒计时副本</h3>
+            <p>三人共享一块倒计时屏，但屏上只有两人能看到。信息被刻意分割，合作与猜忌在一小时内反复拉扯。</p>
+            <div class="entry-actions">
+              <button class="act like" type="button" aria-pressed="false">♡ 喜欢 <span class="like-count">143</span></button>
+              <button class="act save" type="button" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+        <article class="entry" data-tags="信息差 体力">
+          <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=700&q=70" alt="灯光下的工作桌面，对应无限游戏信息推理与体力权衡副本" width="700" height="438" loading="lazy">
+          <div class="entry-body">
+            <span class="meta">档案 12 · 信息差</span>
+            <h3>静默工位副本</h3>
+            <p>每个人拿到一份不完整说明书，拼合后才能得到正确的操作步骤。错误拼接会额外扣体力，细节决定成败。</p>
+            <div class="entry-actions">
+              <button class="act like" type="button" aria-pressed="false">♡ 喜欢 <span class="like-count">88</span></button>
+              <button class="act save" type="button" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- TIMELINE -->
+  <section id="timeline" class="bg-alt" aria-labelledby="timelineTitle">
+    <div class="container">
+      <div class="section-head">
+        <span class="kicker">Progress</span>
+        <h2 id="timelineTitle">叙事进度脉络</h2>
+        <p>从初入副本到稳定通关，「在无限游戏里挨c通关」的故事推进并非线性升级，而是反复扣回规则本身的复杂度。</p>
+      </div>
+      <div class="timeline">
+        <div class="timeline-item">
+          <time datetime="2026-01-12">第一幕 · 规则初读</time>
+          <h3>摸清基础生存线</h3>
+          <p>主角第一次进入副本，只做了两件事：记住出口位置、算出体力上限。这两个动作后来成了所有后续判断的锚点。</p>
+        </div>
+        <div class="timeline-item">
+          <time datetime="2026-04-08">第二幕 · 联盟试错</time>
+          <h3>从独行到临时协作</h3>
+          <p>碰壁三次之后，主角开始接受陌生人递来的暗号。联盟并不稳固，但足够在关键时刻分摊一次风险。</p>
+        </div>
+        <div class="timeline-item">
+          <time datetime="2026-07-25">第三幕 · 规则反读</time>
+          <h3>开始反向利用条款</h3>
+          <p>当规则被读透，主角学会用「未被禁止」的部分做文章。这是叙事最亮的一段，也是风险最高的阶段。</p>
+        </div>
+        <div class="timeline-item">
+          <time datetime="2026-10-19">第四幕 · 代价结算</time>
+          <h3>通关之后并不轻松</h3>
+          <p>副本结束，代价仍在。体力恢复、记忆整理、关系修复，主角必须面对通关之后的一切，这也是故事的厚度所在。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCENES -->
+  <section id="scenes" aria-labelledby="scenesTitle">
+    <div class="container">
+      <div class="section-head">
+        <span class="kicker">Scene Atlas</span>
+        <h2 id="scenesTitle">场景图鉴 · 城市褶皱里的副本</h2>
+        <p>无限游戏的空间感来自现实城市的切片。下面三处场景是「在无限游戏里挨c通关」中出现频率最高、也最有辨识度的叙事舞台。</p>
+      </div>
+      <div class="gallery">
+        <figure class="shot">
+          <img src="https://images.unsplash.com/photo-1502920917128-1aa500764cbd?auto=format&fit=crop&w=700&q=70" alt="深夜街角便利店，无限游戏中常见的补给与信息交换场景" width="700" height="481" loading="lazy">
+          <figcaption><b>便利店站点</b>补给、情报与短暂喘息的缓冲带</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=700&q=70" alt="昏暗办公室走廊，无限游戏中规则宣读所在的封闭空间" width="700" height="481" loading="lazy">
+          <figcaption><b>空置办公层</b>规则宣读与联盟谈判的封闭空间</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?auto=format&fit=crop&w=700&q=70" alt="空旷公路与天际线，无限游戏中长距离体力副本的取景" width="700" height="481" loading="lazy">
+          <figcaption><b>环线路段</b>长距离体力副本的取景与终局出口</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section aria-labelledby="ctaTitle">
+    <div class="container">
+      <div class="cta">
+        <div>
+          <h2 id="ctaTitle">把每一份通关档案读完，规则就不再陌生</h2>
+          <p>「在无限游戏里挨c通关」的魅力在于，它始终把人放在规则之中，而不是规则之上。订阅夜航灯塔的档案更新，第一时间读到新的副本解析。</p>
+          <small>档案由夜航灯塔叙事研习组整理，内容为叙事推演与机制观察。</small>
+        </div>
+        <div class="cta-actions">
+          <button class="btn btn-primary" type="button" id="submitBtn">提交你的档案线索</button>
+          <button class="btn btn-ghost" type="button" id="shareBtn" style="color:#e6ebff">复制本页链接</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="bg-alt" aria-labelledby="faqTitle">
+    <div class="container">
+      <div class="section-head" style="margin-inline:auto;text-align:center">
+        <span class="kicker">Questions</span>
+        <h2 id="faqTitle">常见疑问</h2>
+        <p>关于「在无限游戏里挨c通关」的设定与阅读顺序，这里集中回答读者最常问到的几个问题。</p>
+      </div>
+      <div class="faq">
+        <details class="faq-item">
+          <summary>「在无限游戏里挨c通关」适合从哪一份档案开始读？</summary>
+          <div class="faq-body">建议从档案 03「末班车副本」开始。它信息密度适中，四种核心机制都出现了，读完能快速建立对规则体系的整体认知，再回头读档案 05 会更顺。</div>
+        </details>
+        <details class="faq-item">
+          <summary>为什么副本规则总保留一部分不公开？</summary>
+          <div class="faq-body">信息差本身就是叙事机制的一部分。规则不完全公开，参与者才会去做判断、试探和取舍，故事才有张力。如果一切透明，副本就只剩流程，没有决策。</div>
+        </details>
+        <details class="faq-item">
+          <summary>主角的成长线是升级式还是回流式？</summary>
+          <div class="faq-body">更接近回流式。主角会在后期重新面对早期看似简单的副本，但此时规则复杂度提高了，需要用到前期积累的判断经验。成长体现在看问题的方式，而不是数值提升。</div>
+        </details>
+        <details class="faq-item">
+          <summary>临时联盟在故事里起什么作用？</summary>
+          <div class="faq-body">联盟是风险分摊工具，也是人性观察窗口。它让参与者必须在有限时间内判断对方是否可靠，这种紧张感是单人副本给不了的。</div>
+        </details>
+        <details class="faq-item">
+          <summary>档案评级 4.8 是怎么给出的？</summary>
+          <div class="faq-body">从机制完整度、叙事节奏、场景辨识度和人物弧光四个维度综合评估，取加权平均。评级只用于横向比较，不代表阅读门槛。</div>
+        </details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <h3>夜航灯塔</h3>
+        <p>专注于「在无限游戏里挨c通关」等都市无限流叙事的机制拆解与档案整理，用克制的文字记录每一次判断发生的过程。</p>
+      </div>
+      <div>
+        <h3>站内导航</h3>
+        <ul>
+          <li><a href="#intro">叙事定位</a></li>
+          <li><a href="#rules">副本规则</a></li>
+          <li><a href="#archive">通关档案</a></li>
+          <li><a href="#timeline">进度脉络</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>档案主题</h3>
+        <ul>
+          <li><a href="#archive">限时副本解析</a></li>
+          <li><a href="#archive">信息差副本解析</a></li>
+          <li><a href="#scenes">场景图鉴</a></li>
+          <li><a href="#faq">常见疑问</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>阅读提示</h3>
+        <ul>
+          <li>档案内容为叙事推演</li>
+          <li>评级仅用于横向比较</li>
+          <li>每周更新副本观察</li>
+          <li>欢迎提交档案线索</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 夜航灯塔 · 无限游戏叙事研习组</span>
+      <span>在无限游戏里挨c通关 · 规则先行，判断至上</span>
+    </div>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" type="button" aria-label="回到顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-box">
+    <button class="modal-close" id="modalClose" type="button" aria-label="关闭弹窗">✕</button>
+    <h3 id="modalTitle">提交档案线索</h3>
+    <p id="modalText">感谢你对「在无限游戏里挨c通关」的关注。请把副本名称、核心机制与关键判断整理成三句话，发送至档案组邮箱 archive@yehang-lighthouse.example，我们会在下一期更新中参考。</p>
+    <button class="btn btn-primary" id="modalOk" type="button">我知道了</button>
+  </div>
+</div>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "夜航灯塔 · 在无限游戏里挨c通关",
+  "url": "https://www.yehang-lighthouse.example/",
+  "description": "围绕在无限游戏里挨c通关主题的都市无限流叙事解析站点，提供副本规则、通关档案与场景图鉴。",
+  "inLanguage": "zh-CN",
+  "publisher": {
+    "@type": "Organization",
+    "name": "夜航灯塔",
+    "description": "专注无限流生存叙事机制拆解的叙事研习组"
+  }
+}
+</script>
+
+<script>
+(function(){
+  var navToggle = document.getElementById('navToggle');
+  var navList = document.getElementById('navList');
+  navToggle.addEventListener('click', function(){
+    var open = navList.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    navToggle.textContent = open ? '目录 ▴' : '目录 ▾';
+  });
+  navList.addEventListener('click', function(e){
+    if(e.target.tagName === 'A' && window.innerWidth <= 768){
+      navList.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+      navToggle.textContent = '目录 ▾';
+    }
+  });
+
+  var toast = document.getElementById('toast');
+  var toastTimer;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2200);
+  }
+
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+  var entries = Array.prototype.slice.call(document.querySelectorAll('#entryGrid .entry'));
+  var activeFilter = 'all';
+  function applyFilter(){
+    entries.forEach(function(card){
+      var tags = (card.getAttribute('data-tags') || '').split(/\s+/);
+      var show = activeFilter === 'all' || tags.indexOf(activeFilter) !== -1;
+      card.style.display = show ? '' : 'none';
+    });
+  }
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.setAttribute('aria-pressed','false'); });
+      chip.setAttribute('aria-pressed','true');
+      activeFilter = chip.getAttribute('data-filter');
+      applyFilter();
+      showToast('已筛选：' + chip.textContent.trim());
+    });
+  });
+
+  var searchInput = document.getElementById('searchInput');
+  var searchHint = document.getElementById('searchHint');
+  searchInput.addEventListener('input', function(){
+    var q = searchInput.value.trim().toLowerCase();
+    if(!q){
+      searchHint.classList.remove('show');
+      searchHint.innerHTML = '';
+      entries.forEach(function(c){ c.style.display = ''; });
+      return;
+    }
+    var hits = 0;
+    entries.forEach(function(card){
+      var text = card.textContent.toLowerCase();
+      var match = text.indexOf(q) !== -1;
+      card.style.display = match ? '' : 'none';
+      if(match) hits++;
+    });
+    searchHint.innerHTML = '找到 <b>' + hits + '</b> 份相关档案';
+    searchHint.classList.add('show');
+  });
+  document.addEventListener('click', function(e){
+    if(!e.target.closest('.search-wrap')) searchHint.classList.remove('show');
+  });
+
+  document.querySelectorAll('.act.like').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var countEl = btn.querySelector('.like-count');
+      var num = parseInt(countEl.textContent, 10) || 0;
+      var liked = btn.classList.toggle('liked');
+      btn.setAttribute('aria-pressed', liked ? 'true' : 'false');
+      num = liked ? num + 1 : num - 1;
+      countEl.textContent = num;
+      btn.innerHTML = (liked ? '♥ 已喜欢 ' : '♡ 喜欢 ') + '<span class="like-count">' + num + '</span>';
+      showToast(liked ? '已记录你的喜欢' : '已取消喜欢');
+    });
+  });
+  document.querySelectorAll('.act.save').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var saved = btn.classList.toggle('saved');
+      btn.setAttribute('aria-pressed', saved ? 'true' : 'false');
+      btn.textContent = saved ? '★ 已收藏' : '☆ 收藏';
+      showToast(saved ? '已加入收藏夹' : '已取消收藏');
+    });
+  });
+
+  var shareBtn = document.getElementById('shareBtn');
+  shareBtn.addEventListener('click', function(){
+    var url = window.location.href;
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){
+        showToast('链接已复制到剪贴板');
+      }).catch(function(){
+        showToast('复制失败，请手动复制地址栏链接');
+      });
+    } else {
+      showToast('请手动复制地址栏链接');
+    }
+  });
+
+  var modal = document.getElementById('modal');
+  var modalClose = document.getElementById('modalClose');
+  var modalOk = document.getElementById('modalOk');
+  document.getElementById('submitBtn').addEventListener('click', function(){
+    modal.classList.add('open');
+  });
+  function closeModal(){ modal.classList.remove('open'); }
+  modalClose.addEventListener('click', closeModal);
+  modalOk.addEventListener('click', function(){ closeModal(); showToast('已收到你的关注'); });
+  modal.addEventListener('click', function(e){ if(e.target === modal) closeModal(); });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape') closeModal(); });
+
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    if(window.scrollY > 500) toTop.classList.add('show');
+    else toTop.classList.remove('show');
+  }, {passive:true});
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+})();
+</script>
+</body>
+</html>
